@@ -3,21 +3,22 @@ import { gsap, useGSAP } from "../lib/gsap";
 import { store } from "../lib/store";
 import { lockScroll } from "../lib/smooth";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
+import { profile, projects } from "../content/profile";
 
 const LINES: [string, string][] = [
-  ["", "JOAN-BIOS v2.0.0 — (c) 2018-2026 joansiitoh"],
+  ["", `${profile.bios} v2.0.0 — (c) ${profile.since}-${new Date().getFullYear()} ${profile.handle}`],
   ["", "cpu: caffeine-powered @ 3.0 cups/day"],
   ["", ""],
-  ["ok", "Mounted /home/joan"],
-  ["ok", "Reached target Network (barcelona, es)"],
+  ["ok", `Mounted /home/${profile.short}`],
+  ["ok", `Reached target Network (${profile.location.toLowerCase()})`],
   ["ok", "Started coffee.service"],
   ["ok", "Loaded modules: react · gsap · webgl2 · lenis"],
-  ["ok", "Compiled 5 featured projects"],
+  ["ok", `Compiled ${projects.length} featured projects`],
   ["..", "Linking side projects (still counting)"],
   ["ok", "Started portfolio.target"],
 ];
 
-const KEY = "joan.booted";
+const KEY = `${profile.short}.booted`;
 
 /**
  * A ~2s kernel-style boot log that wipes away into the hero.

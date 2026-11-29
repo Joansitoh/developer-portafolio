@@ -1,7 +1,7 @@
 import { useMemo, useRef, type ReactNode } from "react";
 import SectionHeader from "../components/SectionHeader";
 import Scramble from "../components/Scramble";
-import { archive, projects, type ArchiveEntry, type Project } from "../content/profile";
+import { archive, profile, projects, type ArchiveEntry, type Project } from "../content/profile";
 import { gsap, useGSAP } from "../lib/gsap";
 import { highlight } from "../lib/highlight";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
@@ -216,7 +216,7 @@ export default function Projects() {
       {/* archive */}
       <div data-archive className="shell-wrap mt-28 md:mt-36">
         <p className="mb-6 text-sm text-dim">
-          <span className="text-accent">joan@bcn</span>
+          <span className="text-accent">{profile.short}@{profile.host}</span>
           <span className="text-mute">:</span>~<span className="text-mute">$ </span>
           <span className="text-fg">ls -la ~/archive</span>
         </p>

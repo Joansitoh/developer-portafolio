@@ -6,6 +6,7 @@ import "./styles/index.css";
 import "./lib/gsap";
 import "./lib/store";
 import App from "./App";
+import { profile } from "./content/profile";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -15,7 +16,7 @@ createRoot(document.getElementById("root")!).render(
 
 // A little something for whoever opens the console.
 console.log(
-  "%c joan.sh %c hey, fellow dev — press ` on the page for a real shell. source: github.com/Joansitoh/developer-portafolio",
+  `%c ${profile.site} %c hey, fellow dev — press \` on the page for a real shell. source: ${profile.repo}`,
   "background:#b6ff3b;color:#0b0d05;font-weight:700;padding:2px 6px",
   "color:#8b9099",
 );

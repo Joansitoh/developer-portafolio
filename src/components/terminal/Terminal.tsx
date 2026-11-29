@@ -15,7 +15,7 @@ const line = (node: ReactNode): Line => ({ id: nextId++, node });
 
 const Prompt = () => (
   <span className="shrink-0 select-none">
-    <span className="text-accent">{profile.handle}@bcn</span>
+    <span className="text-accent">{profile.handle}@{profile.host}</span>
     <span className="text-mute">:</span>
     <span className="text-fg">~</span>
     <span className="text-mute">$&nbsp;</span>
@@ -24,7 +24,7 @@ const Prompt = () => (
 
 const welcome = (): Line[] => [
   line(<pre className="text-accent leading-tight text-[11px] sm:text-xs">{LOGO}</pre>),
-  line(<span className="text-dim">JoanOS 2.0.0 — interactive shell. Type <span className="text-fg">help</span> to start, <span className="text-fg">Esc</span> to close.</span>),
+  line(<span className="text-dim">{profile.os} 2.0.0 — interactive shell. Type <span className="text-fg">help</span> to start, <span className="text-fg">Esc</span> to close.</span>),
   line(<span className="text-dim">try: <span className="text-fg">ls</span> · <span className="text-fg">neofetch</span> · <span className="text-fg">theme amber</span> · <span className="text-fg">cd contact</span></span>),
   line(""),
 ];
@@ -191,7 +191,7 @@ export default function Terminal() {
             <button aria-label="Close terminal" onClick={close} className="h-3 w-3 rounded-full bg-[var(--danger)]" />
             <span className="h-3 w-3 rounded-full bg-[var(--warn)]" />
             <span className="h-3 w-3 rounded-full bg-[var(--ok)]" />
-            <span className="ml-3">{profile.handle}@bcn: ~ — zsh</span>
+            <span className="ml-3">{profile.handle}@{profile.host}: ~ — zsh</span>
           </div>
           <span className="hidden sm:inline">
             <span className="kbd">esc</span> close · <span className="kbd">tab</span> complete · <span className="kbd">↑</span> history

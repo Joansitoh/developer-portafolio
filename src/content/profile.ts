@@ -53,6 +53,29 @@ const GH = "https://github.com/Joansitoh";
 export const profile = {
   name: "Joan",
   handle: "joansiitoh",
+  /** Short name used in prompts: `joan@bcn:~$`, `ssh hello@joan`. */
+  short: "joan",
+  /** Host label for prompts, status bar clock, boot log. */
+  host: "bcn",
+  /** Name of the fake OS in the boot log and terminal. */
+  os: "JoanOS",
+  bios: "JOAN-BIOS",
+  /** Shown in the browser console. */
+  site: "joan.sh",
+  repo: "github.com/Joansitoh/developer-portafolio",
+  /** Terminal banner, 3 rows of half-block characters. */
+  banner: [
+    "  ▀▀█  ▄▀▀▀▄  ▄▀▀▀▄  █▄  █      ▄▀▀▀▀  █   █",
+    "▄   █  █   █  █▀▀▀█  █ ▀▄█       ▀▀▀▄  █▀▀▀█",
+    " ▀▀▀    ▀▀▀   ▀   ▀  ▀   ▀  ▀▀  ▀▀▀▀   ▀   ▀",
+  ].join("\n"),
+  /** Logo next to the neofetch card in About (6 rows). */
+  mark: `  ▄▄▄▄▄▄▄▄▄
+        ███
+        ███
+  ▄▄▄   ███
+  ▀███▄▄██▀
+    ▀▀▀▀▀`,
   location: "Barcelona, ES",
   timezone: "Europe/Madrid",
   since: 2018,
@@ -258,13 +281,26 @@ export const archive: ArchiveEntry[] = [
   { slug: "bungeestaffs", name: "minecraft-bungeestaffs-plugin", year: 2021, lang: "Java", description: "Staff tooling for BungeeCord networks with a rich chat formatter.", url: `${GH}/minecraft-bungeestaffs-plugin` },
 ];
 
-export const stack: { dir: string; note: string; items: string[] }[] = [
+/** Live demo sites. Change the URLs here if they move (e.g. to joancabrera.es/demo/...). */
+export const demos = {
+  dashboard: "https://joancabrera.es/demo/dashboard/",
+  movies: "https://joancabrera.es/demo/movies/",
+};
+
+/** `links`: items that open a URL instead of just naming a tool. */
+export const stack: { dir: string; note: string; items: string[]; links?: Record<string, string> }[] = [
   { dir: "languages", note: "daily drivers first", items: ["TypeScript", "JavaScript", "Rust", "Java", "Python", "Kotlin", "PHP", "Lua", "Bash", "QML"] },
   { dir: "frontend", note: "interfaces that feel instant", items: ["React", "Vue", "Tailwind", "GSAP", "Three.js", "Electron"] },
   { dir: "backend", note: "boring, reliable, fast", items: ["Node", "Express", "Socket.IO", "PostgreSQL", "MySQL", "MongoDB", "Redis"] },
   { dir: "infra", note: "where it actually runs", items: ["Linux", "Nginx", "Apache", "Docker", "UFW", "rsyslog", "GitHub Actions"] },
   { dir: "platforms", note: "odd places I ship to", items: ["WebAssembly", "WebExtensions", "KDE Plasma", "Android", "Spigot / NMS", "BungeeCord"] },
-  { dir: "ai", note: "agents doing the boring part", items: ["Claude Code", "LLM agents", "Playwright automation"] },
+  { dir: "automation", note: "agents and flows doing the boring part", items: ["n8n", "Claude Code", "LLM agents", "Playwright automation"] },
+  {
+    dir: "demos",
+    note: "live, go poke them",
+    items: ["metrics-dashboard", "movie-landing"],
+    links: { "metrics-dashboard": demos.dashboard, "movie-landing": demos.movies },
+  },
 ];
 
 export const log: LogEntry[] = [

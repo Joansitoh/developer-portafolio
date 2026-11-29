@@ -20,11 +20,7 @@ interface Command {
   run: (args: string[], ctx: Ctx) => void | Promise<void>;
 }
 
-export const LOGO = [
-  "  ▀▀█  ▄▀▀▀▄  ▄▀▀▀▄  █▄  █      ▄▀▀▀▀  █   █",
-  "▄   █  █   █  █▀▀▀█  █ ▀▄█       ▀▀▀▄  █▀▀▀█",
-  " ▀▀▀    ▀▀▀   ▀   ▀  ▀   ▀  ▀▀  ▀▀▀▀   ▀   ▀",
-].join("\n");
+export const LOGO = profile.banner;
 
 export const uptime = () => `${new Date().getFullYear() - profile.since} years`;
 
@@ -144,7 +140,12 @@ export const commands: Record<string, Command> = {
         print(
           <span>
             <A>{(s.dir + "/").padEnd(12, " ")}</A>
-            {s.items.join(" · ")}
+            {s.items.map((item, i) => (
+              <span key={item}>
+                {i > 0 && " · "}
+                {s.links?.[item] ? <Link href={s.links[item]}>{item}</Link> : item}
+              </span>
+            ))}
           </span>,
         ),
       ),
@@ -238,12 +239,12 @@ export const commands: Record<string, Command> = {
     desc: "commands you ran",
     run: (_, { print, history }) => history.forEach((h, i) => print(<D>{String(i + 1).padStart(4, " ")}  {h}</D>)),
   },
-  date: { desc: "local time in Barcelona", run: (_, { print }) => print(new Date().toLocaleString("en-GB", { timeZone: profile.timezone, dateStyle: "full", timeStyle: "medium" })) },
+  date: { desc: `local time in ${profile.location.split(",")[0]}`, run: (_, { print }) => print(new Date().toLocaleString("en-GB", { timeZone: profile.timezone, dateStyle: "full", timeStyle: "medium" })) },
   echo: { desc: "print text", usage: "echo <text>", run: (args, { print }) => print(args.join(" ")) },
   clear: { desc: "clear the screen", run: (_, { clear }) => clear() },
   exit: { desc: "close the terminal", run: (_, { close }) => close() },
   pwd: { desc: "", hidden: true, run: (_, { print }) => print(`/home/${profile.handle}`) },
-  uname: { desc: "", hidden: true, run: (_, { print }) => print("JoanOS 2.0.0 react19-gsap3 webgl2 x86_64 caffeine") },
+  uname: { desc: "", hidden: true, run: (_, { print }) => print(`${profile.os} 2.0.0 react19-gsap3 webgl2 x86_64 caffeine`) },
   sudo: { desc: "", hidden: true, run: (_, { print }) => print(<span className="text-[var(--danger)]">{profile.handle} is not in the sudoers file. This incident will be reported.</span>) },
   rm: { desc: "", hidden: true, run: (_, { print }) => print(<D>nice try. the portfolio is immutable — like a good container.</D>) },
   vim: { desc: "", hidden: true, run: (_, { print }) => print(<D>you'd never get out. type exit instead.</D>) },

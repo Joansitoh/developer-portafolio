@@ -101,7 +101,7 @@ export default function StatusBar() {
         </span>
         <span className="text-mute">│</span>
         <span>
-          bcn <Clock />
+          {profile.host} <Clock />
         </span>
       </div>
       <button

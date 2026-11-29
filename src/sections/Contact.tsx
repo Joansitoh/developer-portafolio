@@ -34,7 +34,7 @@ function Session() {
 
   const send = () => {
     const subject = encodeURIComponent(`[portfolio] ${answers.topic}`);
-    const body = encodeURIComponent(`Hi Joan,\n\n${answers.message}\n\n— ${answers.name}`);
+    const body = encodeURIComponent(`Hi ${profile.name},\n\n${answers.message}\n\n— ${answers.name}`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setSent(true);
   };
@@ -52,11 +52,11 @@ function Session() {
         <span className="h-2.5 w-2.5 rounded-full bg-[var(--danger)]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[var(--warn)]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[var(--ok)]" />
-        <span className="ml-2">ssh hello@joan — 80×24</span>
+        <span className="ml-2">ssh hello@{profile.short} — 80×24</span>
       </div>
       <div className="flex-1 space-y-1.5 p-5 text-[13px] leading-relaxed md:p-7 md:text-sm">
         <p className="text-dim">
-          <span className="text-mute">$</span> ssh hello@joan
+          <span className="text-mute">$</span> ssh hello@{profile.short}
         </p>
         <p className="text-dim">Connecting to {profile.location.toLowerCase()}… <span className="text-accent">connected</span>.</p>
         <p className="mb-4 text-dim">Three quick questions and I'll hand you over to your mail client.</p>
@@ -155,7 +155,7 @@ export default function Contact() {
   return (
     <section id="contact" ref={root} className="relative py-28 md:py-40">
       <div className="shell-wrap">
-        <SectionHeader index={5} label="contact" cmd="ssh hello@joan" title="Got something worth *building*?" />
+        <SectionHeader index={5} label="contact" cmd={`ssh hello@${profile.short}`} title="Got something worth *building*?" />
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <Session />

@@ -6,7 +6,9 @@ import { gsap, useGSAP } from "../lib/gsap";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 
 const all = stack.flatMap((s) => s.items);
-const half = Math.ceil(all.length / 2);
+// the marquee is for tools; demo links would read oddly at 100px
+const tools = stack.filter((s) => !s.links).flatMap((s) => s.items);
+const half = Math.ceil(tools.length / 2);
 
 export default function Stack() {
   const root = useRef<HTMLElement>(null);
@@ -60,8 +62,14 @@ export default function Stack() {
                         {lastDir ? "    " : "│   "}
                         {i === s.items.length - 1 ? "└── " : "├── "}
                       </span>
-                      <span className="text-fg transition-colors group-hover:text-accent">{item}</span>
-                      <span className="ml-2 text-accent opacity-0 transition-opacity group-hover:opacity-100">←</span>
+                      {s.links?.[item] ? (
+                        <a href={s.links[item]} target="_blank" rel="noreferrer" data-cursor-label="open ↗" className="text-fg underline decoration-line-2 underline-offset-4 transition-colors group-hover:text-accent">
+                          {item}
+                        </a>
+                      ) : (
+                        <span className="text-fg transition-colors group-hover:text-accent">{item}</span>
+                      )}
+                      <span className="ml-2 text-accent opacity-0 transition-opacity group-hover:opacity-100">{s.links?.[item] ? "↗" : "←"}</span>
                     </li>
                   ))}
                 </ul>
@@ -76,7 +84,7 @@ export default function Stack() {
 
       <div className="mt-24 space-y-2 md:mt-32">
         <Marquee speed={46}>
-          {all.slice(0, half).map((t) => (
+          {tools.slice(0, half).map((t) => (
             <span key={t} className="flex items-center px-6 text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-fg">
               {t}
               <span className="ml-12 text-accent">✦</span>
@@ -84,7 +92,7 @@ export default function Stack() {
           ))}
         </Marquee>
         <Marquee speed={52} reverse>
-          {all.slice(half).map((t) => (
+          {tools.slice(half).map((t) => (
             <span
               key={t}
               className="flex items-center px-6 text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.1] font-bold tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_var(--dim)]"

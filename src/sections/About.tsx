@@ -5,12 +5,7 @@ import { archive, profile, projects, stack } from "../content/profile";
 import { GLYPHS, gsap, SplitText, useGSAP } from "../lib/gsap";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 
-const LOGO = `  ▄▄▄▄▄▄▄▄▄
-        ███
-        ███
-  ▄▄▄   ███
-  ▀███▄▄██▀
-    ▀▀▀▀▀`;
+const LOGO = profile.mark;
 
 const STATS = [
   { value: new Date().getFullYear() - profile.since, suffix: "+", label: "years writing code" },
@@ -36,7 +31,7 @@ function Neofetch() {
           <p data-nf-row>
             <span className="text-accent">{profile.handle}</span>
             <span className="text-mute">@</span>
-            <span className="text-accent">barcelona</span>
+            <span className="text-accent">{profile.location.split(",")[0].toLowerCase()}</span>
           </p>
           <p data-nf-row className="text-mute">
             {"-".repeat(profile.handle.length + 10)}

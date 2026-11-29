@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { profile } from "../content/profile";
 import { gsap, SplitText, useGSAP, GLYPHS } from "../lib/gsap";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 import Rich from "./Rich";
@@ -13,7 +14,7 @@ interface Props {
 
 /**
  * `01 // about ───────`
- * `joan@bcn:~$ cat about.md`
+ * `user@host:~$ cat about.md`
  * A big heading whose lines rise out of a mask once the prompt has "run".
  */
 export default function SectionHeader({ index, label, cmd, title, className = "" }: Props) {
@@ -51,7 +52,7 @@ export default function SectionHeader({ index, label, cmd, title, className = ""
         <span data-rule className="h-px flex-1 bg-line-2" />
       </div>
       <p data-prompt className="mb-6 text-sm text-dim">
-        <span className="text-accent">joan@bcn</span>
+        <span className="text-accent">{profile.short}@{profile.host}</span>
         <span className="text-mute">:</span>
         <span className="text-fg">~</span>
         <span className="text-mute">$ </span>

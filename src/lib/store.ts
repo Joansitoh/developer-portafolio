@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import type { SectionId } from "../content/profile";
+import { profile, type SectionId } from "../content/profile";
 import { applyAccent, isAccent, type AccentName } from "./themes";
 
 interface State {
@@ -33,8 +33,8 @@ function write(key: string, value: unknown) {
   }
 }
 
-const savedAccent = read<string>("joan.accent", "phosphor");
-const savedPerf = read<Perf>("joan.perf", "auto");
+const savedAccent = read<string>(`${profile.short}.accent`, "phosphor");
+const savedPerf = read<Perf>(`${profile.short}.perf`, "auto");
 
 /** Cheap up-front guess; App refines it with a short FPS probe. */
 function weakDevice() {
@@ -50,7 +50,7 @@ let state: State = {
   booted: false,
   terminalOpen: false,
   accent: isAccent(savedAccent) ? savedAccent : "phosphor",
-  crt: read<boolean>("joan.crt", true),
+  crt: read<boolean>(`${profile.short}.crt`, true),
   active: "home",
   perf: savedPerf,
   lite: savedPerf === "lite" || (savedPerf === "auto" && weakDevice()),
@@ -62,13 +62,13 @@ export const store = {
     state = { ...state, ...patch };
     if (patch.accent) {
       applyAccent(patch.accent);
-      write("joan.accent", patch.accent);
+      write(`${profile.short}.accent`, patch.accent);
     }
-    if (patch.perf) write("joan.perf", patch.perf);
+    if (patch.perf) write(`${profile.short}.perf`, patch.perf);
     if (patch.lite !== undefined) document.documentElement.classList.toggle("lite", patch.lite);
     if (patch.crt !== undefined) {
       document.documentElement.classList.toggle("no-crt", !patch.crt);
-      write("joan.crt", patch.crt);
+      write(`${profile.short}.crt`, patch.crt);
     }
     listeners.forEach((l) => l());
   },

@@ -164,7 +164,7 @@ export default function Hero() {
       <div className="shell-wrap relative z-10 mt-auto grid gap-10 pt-24 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <p data-in className="mb-2 text-sm text-dim md:text-base">
-            <span className="text-accent">{profile.handle}@bcn</span>
+            <span className="text-accent">{profile.handle}@{profile.host}</span>
             <span className="text-mute">:</span>~<span className="text-mute">$ </span>
             <span data-whoami className="text-fg">
               whoami
@@ -203,7 +203,7 @@ export default function Hero() {
             <Magnetic>
               <button className="btn-term" onClick={() => scrollToId("contact")} data-in>
                 <span className="text-mute">$</span>
-                <Scramble text="ssh hello@joan" trigger="parent" />
+                <Scramble text={`ssh hello@${profile.short}`} trigger="parent" />
               </button>
             </Magnetic>
             <button
