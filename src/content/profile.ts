@@ -34,7 +34,8 @@ export interface ArchiveEntry {
   year: number;
   lang: string;
   description: string;
-  url: string;
+  /** Omit for private repos: the row renders without a link. */
+  url?: string;
 }
 
 export interface LogEntry {
@@ -75,7 +76,7 @@ export const profile = {
   email: "dev@joancabrera.es",
   socials: [
     { label: "github", handle: "@Joansitoh", url: GH },
-    { label: "linkedin", handle: "in/joansiitoh", url: "https://www.linkedin.com/in/joansiitoh" },
+    { label: "linkedin", handle: "in/joancabreragarcia", url: "https://www.linkedin.com/in/joancabreragarcia" },
     { label: "x", handle: "@joansiitohtv", url: "https://twitter.com/joansiitohtv" },
   ],
   neofetch: [
@@ -91,6 +92,36 @@ export const profile = {
 } as const;
 
 export const projects: Project[] = [
+  {
+    slug: "lumbak",
+    name: "lumbak",
+    tagline: "A glass dock that replaces the taskbar",
+    description:
+      "A dock for Windows with live glass that refracts your wallpaper, a Mac-style magnifier, widgets and a tray that keeps every app's icon. Native Rust + Slint, about 11 MB of RAM and idle at 0 % CPU.",
+    year: 2026,
+    stack: ["Rust", "Slint", "Tauri", "SvelteKit", "Win32"],
+    repo: `${GH}/lumbak`,
+    snippet: {
+      file: "apps/dock/src/bar/magnify.rs",
+      lang: "rust",
+      code: `/// One frame. \`centers\`: rest centre of each tile relative to the row's centre;
+/// \`x\`: pointer in the same coords (None: not over the dock).
+pub fn step(&mut self, centers: &[f32], x: Option<f32>, tile: f32, max_scale: f32, dt: f32) -> bool {
+    let range = tile * 2.6;
+    // EASE 0.4 per 60 Hz frame, frame-rate independent
+    let k = 1.0 - 0.6f32.powf(dt * 60.0);
+    let mut moving = false;
+    for (s, c) in self.scales.iter_mut().zip(centers) {
+        let t = x.map_or(1.0, |x| {
+            1.0 + (max_scale - 1.0) * ((PI * ((x - c).abs() / range).min(1.0)).cos() + 1.0) / 2.0
+        });
+        *s += (t - *s) * k;
+        if (t - *s).abs() < 0.002 { *s = t } else { moving = true }
+    }
+    moving
+}`,
+    },
+  },
   {
     slug: "decibel-limiter",
     name: "Decibel Limiter",
@@ -205,46 +236,24 @@ if $programname == 'sudo' and $msg contains 'authentication failure'
   then /var/log/netvisr/sudo_failed.log;sudoFailFormat`,
     },
   },
-  {
-    slug: "korbo-jump",
-    name: "Korbo Jump",
-    tagline: "Realtime multiplayer, lava rising",
-    description:
-      "Last-one-standing multiplayer game in the browser: procedural platforms, rising lava and air bursts to push rivals. Built as an experiment in AI-generated game development.",
-    year: 2025,
-    stack: ["Three.js", "Socket.IO", "Node", "Express"],
-    repo: `${GH}/korbi-jump`,
-    live: "https://korbo-jump.vercel.app",
-    snippet: {
-      file: "server.js",
-      lang: "js",
-      code: `socket.on('startGame', () => {
-  const roomId = socket.data.roomId;
-  if (!roomId || !rooms[roomId]) return;
-
-  const playerCount = Object.keys(rooms[roomId].players).length;
-  if (playerCount < 2) return socket.emit('error', { message: 'Need 2 players' });
-
-  rooms[roomId].gameStarted = true;
-  rooms[roomId].lavaHeight = -10;
-  rooms[roomId].platforms = generateGamePlatforms();
-
-  io.to(roomId).emit('gameStarted', { ...rooms[roomId] });
-  startLavaRise(roomId);
-});`,
-    },
-  },
 ];
 
 export const archive: ArchiveEntry[] = [
+  { slug: "horizon", name: "horizon", year: 2026, lang: "Rust", description: "Minecraft: Java Edition rewritten from scratch in Rust, checked against vanilla.", url: `${GH}/horizon` },
+  { slug: "hearth", name: "hearth", year: 2026, lang: "Java", description: "Ultra-light Android kiosk launcher for home-control panels. ~37 KB, zero dependencies.", url: undefined },
+  { slug: "grub-aurora", name: "grub-aurora", year: 2026, lang: "Shell", description: "Clean GRUB for a Fedora + Windows dual boot, with an aurora theme.", url: undefined },
   { slug: "cv-forge", name: "cv-forge", year: 2025, lang: "React", description: "Build and export a professional CV to A4 PDF, in the browser.", url: "https://cv-forge-ashen.vercel.app" },
+  { slug: "korbo-jump", name: "korbo-jump", year: 2025, lang: "JS", description: "Realtime multiplayer in the browser: procedural platforms, rising lava, last one standing.", url: "https://korbo-jump.vercel.app" },
+  { slug: "readme-stats", name: "chrome-extension-readme-stats", year: 2025, lang: "JS", description: "Dynamically generated Chrome extension stats for your GitHub READMEs.", url: `${GH}/chrome-extension-readme-stats` },
   { slug: "bit-clicker", name: "bit-clicker", year: 2024, lang: "Electron", description: "Modern, minimal auto clicker for Windows.", url: `${GH}/bit-clicker` },
   { slug: "multi-browser-checker", name: "multi-browser-checker", year: 2024, lang: "JS", description: "One view, many devices: preview a site across viewports.", url: `${GH}/multi-browser-checker` },
   { slug: "lively-neon-sign", name: "lively-neon-sign", year: 2024, lang: "JS", description: "Customizable neon sign wallpaper for Lively Wallpaper.", url: "https://lively-neon-sign.vercel.app" },
+  { slug: "ssh-monitor-filter", name: "ssh_monitor_filter", year: 2024, lang: "Shell", description: "The server side of SSH Monitor: fail2ban jail and a cron police job that bans offenders.", url: `${GH}/ssh_monitor_filter` },
   { slug: "battery-alerts", name: "battery-alerts", year: 2024, lang: "Shell", description: "Tiny battery level notifications for Linux.", url: `${GH}/battery-alerts` },
   { slug: "edge-profile-manager", name: "edge-profile-manager", year: 2023, lang: "Python", description: "Jump between Microsoft Edge profiles from a friendly UI.", url: `${GH}/edge-profile-manager` },
   { slug: "ufw-manager-gui", name: "ufw_manager_gui", year: 2023, lang: "Python", description: "Manage UFW firewall ports on a remote box over SSH.", url: `${GH}/ufw_manager_gui` },
   { slug: "slibs-api", name: "minecraft-slibs-api", year: 2021, lang: "Java", description: "Shared library for a team's Spigot plugins: events, config, chat, Discord.", url: `${GH}/minecraft-slibs-api` },
+  { slug: "grapple", name: "minecraft-grapple-plugin", year: 2021, lang: "Java", description: "Grappling hook for Spigot servers, 1.8 and 1.16.", url: `${GH}/minecraft-grapple-plugin` },
   { slug: "lunarparty", name: "minecraft-lunarparty-plugin", year: 2021, lang: "Java", description: "Parties on top of Lunar Client's TeamView mod.", url: `${GH}/minecraft-lunarparty-plugin` },
   { slug: "bungeestaffs", name: "minecraft-bungeestaffs-plugin", year: 2021, lang: "Java", description: "Staff tooling for BungeeCord networks with a rich chat formatter.", url: `${GH}/minecraft-bungeestaffs-plugin` },
 ];
@@ -265,7 +274,7 @@ export const log: LogEntry[] = [
     type: "release",
     scope: "systems",
     message: "rust, wasm and the desktop",
-    body: "Replay Studio as a sandboxed WebAssembly mod, Decibel Limiter on the Chrome Web Store and the Glasspane theme for KDE Plasma 6.",
+    body: "lumbak, a glass dock for Windows in Rust, Replay Studio as a sandboxed WebAssembly mod, Decibel Limiter on the Chrome Web Store and the Glasspane theme for KDE Plasma 6.",
     tags: ["HEAD -> main", "v2.0"],
   },
   {
@@ -274,7 +283,7 @@ export const log: LogEntry[] = [
     type: "feat",
     scope: "ai",
     message: "agents join the team",
-    body: "Korbo Jump, a realtime multiplayer game built through AI-driven development, CV Forge and automation pipelines with LLM agents.",
+    body: "CV Forge, a browser CV builder shipped with Claude Code, and automation pipelines with LLM agents.",
   },
   {
     date: "2024",

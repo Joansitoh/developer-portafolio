@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import SectionHeader from "../components/SectionHeader";
 import { log, type LogEntry } from "../content/profile";
-import { gsap, useGSAP } from "../lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 
 const LANE_MAIN = 14;
@@ -26,6 +26,7 @@ function shortHash(s: string) {
 function Row({ entry, last }: { entry: LogEntry; last: boolean }) {
   const ref = useRef<HTMLLIElement>(null);
   const [h, setH] = useState(200);
+  const clipId = useId();
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -48,8 +49,16 @@ function Row({ entry, last }: { entry: LogEntry; last: boolean }) {
       <svg className="absolute top-0 left-0 overflow-visible" width="64" height={h} viewBox={`0 0 64 ${h}`} aria-hidden="true">
         <path d={mainPath} stroke="var(--line-2)" strokeWidth="1.5" fill="none" />
         {side && <path d={branchPath} stroke="var(--line-2)" strokeWidth="1.5" fill="none" />}
-        <path data-draw d={mainPath} pathLength={1} strokeDasharray="1" strokeDashoffset="1" stroke="var(--accent)" strokeWidth="1.5" fill="none" />
-        {side && <path data-draw d={branchPath} pathLength={1} strokeDasharray="1" strokeDashoffset="1" stroke={color} strokeWidth="1.5" fill="none" />}
+        <defs>
+          {/* revealed top -> bottom by scroll; 9999 = fully drawn when nothing animates it */}
+          <clipPath id={clipId}>
+            <rect data-clip x="-20" y="0" width="120" height="9999" />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <path d={mainPath} stroke="var(--accent)" strokeWidth="1.5" fill="none" />
+          {side && <path d={branchPath} stroke={color} strokeWidth="1.5" fill="none" />}
+        </g>
         <circle data-node cx={nodeX} cy={NODE_Y} r="6" fill="var(--bg)" stroke={color} strokeWidth="1.5" />
         <circle data-node-core cx={nodeX} cy={NODE_Y} r="2.5" fill={color} />
       </svg>
@@ -88,19 +97,28 @@ export default function Log() {
     () => {
       if (prefersReducedMotion()) return;
       const q = gsap.utils.selector(root);
-      const list = q("[data-log-list]")[0];
-
-      // one scrubbed timeline draws the whole graph top → bottom
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: list, start: "top 65%", end: "bottom 65%", scrub: 0.6 },
-      });
-      q("[data-commit]").forEach((row) => {
+      // The line fills as you scroll: every row is measured live against a reading line at 60 % of
+      // the viewport (no cached trigger positions, so pins / fonts / layout shifts can't skew it).
+      const rows = q("[data-commit]").map((row) => {
         const s = gsap.utils.selector(row);
-        tl.fromTo(s("[data-draw]"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", duration: 1 })
-          .fromTo(s("[data-node]"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, "<")
-          .fromTo(s("[data-node-core]"), { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25 }, "<0.1")
-          .fromTo(s("[data-commit-body]"), { autoAlpha: 0.15, x: 20 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: "power2.out" }, "<");
+        gsap.set(s("[data-node], [data-node-core]"), { scale: 0, transformOrigin: "50% 50%" });
+        gsap.set(s("[data-commit-body]"), { autoAlpha: 0.15, x: 20 });
+        return { row, clip: row.querySelector<SVGRectElement>("[data-clip]")!, node: s("[data-node]"), core: s("[data-node-core]"), body: s("[data-commit-body]") };
       });
+      const clamp = (v: number) => Math.min(1, Math.max(0, v));
+      const update = () => {
+        const line = window.innerHeight * 0.6;
+        for (const r of rows) {
+          const b = r.row.getBoundingClientRect();
+          // the clip grows down the row exactly as far as the reading line has travelled through it
+          r.clip.setAttribute("height", String(clamp((line - b.top) / b.height) * b.height));
+          const reached = clamp((line - b.top) / 120); // node + text appear as the line touches the row
+          gsap.to([r.node, r.core], { scale: reached, duration: 0.25, ease: "none", overwrite: true });
+          gsap.to(r.body, { autoAlpha: 0.15 + 0.85 * reached, x: 20 * (1 - reached), duration: 0.25, ease: "none", overwrite: true });
+        }
+      };
+      ScrollTrigger.create({ trigger: q("[data-log-list]")[0], start: "top bottom", end: "bottom top", onUpdate: update, onRefresh: update });
+      update();
     },
     { scope: root },
   );

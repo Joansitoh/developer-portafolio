@@ -14,7 +14,7 @@ const LOGO = `  ▄▄▄▄▄▄▄▄▄
 
 const STATS = [
   { value: new Date().getFullYear() - profile.since, suffix: "+", label: "years writing code" },
-  { value: projects.length + archive.length, suffix: "", label: "public projects shipped" },
+  { value: projects.length + archive.filter((a) => a.url).length, suffix: "", label: "public projects shipped" },
   { value: stack[0].items.length, suffix: "", label: "languages in the toolbox" },
 ];
 

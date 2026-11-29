@@ -1,10 +1,26 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, type ReactNode } from "react";
 import SectionHeader from "../components/SectionHeader";
 import Scramble from "../components/Scramble";
-import { archive, projects, type Project } from "../content/profile";
+import { archive, projects, type ArchiveEntry, type Project } from "../content/profile";
 import { gsap, useGSAP } from "../lib/gsap";
 import { highlight } from "../lib/highlight";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
+
+const ROW_CLS =
+  "group relative isolate grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 overflow-hidden border-b border-line px-1 py-4 text-sm md:grid-cols-[7rem_4rem_minmax(0,18rem)_1fr_5rem_1.5rem] md:gap-x-6 md:px-3";
+
+/** A link row, or a plain row for private repos. */
+function RowShell({ a, children }: { a: ArchiveEntry; children: ReactNode }) {
+  return a.url ? (
+    <a href={a.url} target="_blank" rel="noreferrer" data-cursor-label="open ↗" className={ROW_CLS}>
+      {children}
+    </a>
+  ) : (
+    <div className={ROW_CLS} title="private repository">
+      {children}
+    </div>
+  );
+}
 
 function Editor({ snippet }: { snippet: Project["snippet"] }) {
   const lines = useMemo(() => highlight(snippet.code, snippet.lang).split("\n"), [snippet]);
@@ -208,21 +224,15 @@ export default function Projects() {
         <ul className="border-t border-line">
           {archive.map((a) => (
             <li key={a.slug} data-row>
-              <a
-                href={a.url}
-                target="_blank"
-                rel="noreferrer"
-                data-cursor-label="open ↗"
-                className="group relative isolate grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1 overflow-hidden border-b border-line px-1 py-4 text-sm md:grid-cols-[7rem_4rem_minmax(0,18rem)_1fr_5rem_1.5rem] md:gap-x-6 md:px-3"
-              >
+              <RowShell a={a}>
                 <span className="absolute inset-0 -z-10 origin-left scale-x-0 bg-accent/[0.07] transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-x-100" />
                 <span className="hidden text-mute md:block">drwxr-xr-x</span>
                 <span className="text-dim tabular-nums">{a.year}</span>
                 <span className="truncate text-fg transition-colors group-hover:text-accent">{a.name}</span>
                 <span className="col-span-3 truncate text-dim md:col-span-1">{a.description}</span>
                 <span className="hidden text-xs text-mute md:block">{a.lang}</span>
-                <span className="text-right text-mute transition-all group-hover:translate-x-1 group-hover:text-accent">↗</span>
-              </a>
+                <span className="text-right text-mute transition-all group-hover:translate-x-1 group-hover:text-accent">{a.url ? "↗" : "🔒"}</span>
+              </RowShell>
             </li>
           ))}
         </ul>

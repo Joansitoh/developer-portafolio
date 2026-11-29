@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { archive, log, profile, projects, sections, stack } from "../../content/profile";
-import { scrollToId } from "../../lib/smooth";
+import { lockScroll, scrollToId } from "../../lib/smooth";
 import { store } from "../../lib/store";
 import { accents, isAccent } from "../../lib/themes";
 
@@ -43,6 +43,7 @@ const go = (id: string, ctx: Ctx) => {
   ctx.print(<D>→ jumping to ~/{id}</D>);
   setTimeout(() => {
     ctx.close();
+    lockScroll(false); // the terminal only unlocks after React re-renders; Lenis ignores scrollTo while stopped
     scrollToId(id);
   }, 280);
 };
@@ -120,7 +121,7 @@ export const commands: Record<string, Command> = {
       const p = projects.find((x) => x.slug === slug);
       const a = archive.find((x) => x.slug === slug);
       const url = p ? (p.live ?? p.repo) : a?.url;
-      if (!url) return print(<span className="text-[var(--danger)]">open: '{slug ?? ""}' not found — try ls</span>);
+      if (!url) return print(<span className="text-[var(--danger)]">{a ? `open: '${slug}' is a private repo` : `open: '${slug ?? ""}' not found — try ls`}</span>);
       print(<D>opening {url} …</D>);
       window.open(url, "_blank", "noopener");
     },
