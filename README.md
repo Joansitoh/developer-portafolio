@@ -1,11 +1,14 @@
 <div align="center">
 
-<img src="docs/hero.gif" alt="joan.sh: the portfolio boots, decodes the name and starts the ASCII shader" width="100%" />
+<img src="docs/hero.gif" alt="The portfolio boots, decodes the name and starts the ASCII shader" width="100%" />
 
-# joan.sh
+# developer-portafolio
 
 **An interactive developer portfolio that behaves like a machine you can use.**
 It boots, it has a shell, and every section runs a command.
+
+> This repository is a **template**: the demo shows a fictional developer (Alex Rivera) with
+> made-up projects. Fork it and replace the data in `src/content/profile.ts` with your own.
 
 [**Live demo**](https://joansitoh.github.io/developer-portafolio/) ·
 [Features](#features) ·
@@ -160,14 +163,15 @@ npm run dev
 
 ## Make it yours
 
-Everything the site says lives in **[`src/content/profile.ts`](src/content/profile.ts)**:
+Everything the site says lives in **[`src/content/profile.ts`](src/content/profile.ts)**
+(`index.html` holds the page title and meta tags):
 
 | Export | Drives |
 | --- | --- |
-| `profile` | Name, handle, location, roles, pitch, bio, email, socials, `neofetch` rows, availability badge |
+| `profile` | Name, handle, prompt names (`short`, `host`, `os`, `bios`), the two ASCII logos (`banner`, `mark`), location, coordinates, roles, pitch, bio, email, socials, `neofetch` rows, availability badge |
 | `projects` | Featured projects: tagline, description, stack, links and the **code snippet** shown in the editor pane |
 | `archive` | The `ls -la ~/archive` listing |
-| `stack` | The `tree ~/stack` directories |
+| `stack` | The `tree ~/stack` directories. A directory with `links` (like `demos`) renders its items as links |
 | `log` | `git log` entries: branch, type, scope, message, body, tags |
 | `sections` | Section ids, labels and the command each one "runs" |
 

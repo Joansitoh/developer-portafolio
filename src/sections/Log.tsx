@@ -14,6 +14,7 @@ const laneColor: Record<LogEntry["branch"], string> = {
   web: "#c792ea",
   sysadmin: "#4de3ff",
   minecraft: "#ffbd2e",
+  backend: "#ffbd2e",
 };
 
 /** Stable fake short-hash, derived from the commit message. */
