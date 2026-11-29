@@ -78,6 +78,9 @@ export const profile = {
     ▀▀▀▀▀`,
   location: "Barcelona, ES",
   timezone: "Europe/Madrid",
+  /** Shown in the hero meta block. */
+  coords: "41.38°N 2.17°E",
+  focus: "web · systems · tooling",
   since: 2018,
   available: true,
   availability: "open to new projects",

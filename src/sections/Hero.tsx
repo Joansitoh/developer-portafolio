@@ -218,9 +218,9 @@ export default function Hero() {
 
         <dl data-meta className="hidden gap-y-2 text-xs lg:grid lg:grid-cols-[auto_auto] lg:gap-x-6 lg:pb-3">
           {[
-            ["loc", "41.38°N 2.17°E"],
+            ["loc", profile.coords],
             ["since", String(profile.since)],
-            ["focus", "web · systems · tooling"],
+            ["focus", profile.focus],
             ["mode", "building"],
           ].map(([k, v]) => (
             <Fragment key={k}>
