@@ -108,17 +108,28 @@ density, and the custom cursor stays off on touch devices.
 
 Press <kbd>`</kbd> (or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd>) anywhere to drop down a
 Quake-style shell. It has command history (<kbd>↑</kbd>/<kbd>↓</kbd>), <kbd>Tab</kbd>
-completion for commands and arguments, and <kbd>Ctrl</kbd>+<kbd>L</kbd> to clear.
+completion for commands, arguments and paths, grey fish-style suggestions (accept with
+<kbd>→</kbd>), and <kbd>Ctrl</kbd>+<kbd>L</kbd> to clear.
+
+It browses a small virtual home directory built from `src/content/profile.ts`:
+
+```
+~
+├── about.md  contact.txt  stack.json
+├── projects/   one <slug>.md per featured project
+└── archive/    one <slug>.md per older project
+```
 
 <p align="center"><img src="docs/terminal.png" alt="Interactive terminal running neofetch and git log" /></p>
 
 | Command | What it does |
 | --- | --- |
 | `help` | List every command |
-| `whoami` · `cat about.md` | Who I am |
-| `ls` · `ls archive` | Featured projects / older work |
-| `open <project>` | Open a project (live site or repo) in a new tab |
-| `cd <section>` | Smooth-scroll to `home`, `about`, `work`, `stack`, `log` or `contact` |
+| `ls [path]` · `cd [dir]` · `pwd` | Move around the virtual home (`cd projects`, `cd ..`, `ls archive`) |
+| `cat <file>` | Read a file: `cat about.md`, `cat projects/<slug>.md` |
+| `open <project>` | Open a project (live site or repo) in a new tab, by name or path |
+| `goto <section>` | Smooth-scroll the page to `home`, `about`, `work`, `stack`, `log` or `contact` |
+| `whoami` | Who I am |
 | `neofetch` | System info, the developer way |
 | `git log` | Career history |
 | `stack` | Tools I build with |
